@@ -1,0 +1,6 @@
+{"arc":{"title":"Musim Gugur, Bab I: Der Silberhafen","step":1,"total":4},
+"gazette":{"edition":"Edisi No. 12, Musim Gugur","lead":"Silberhafen bersiap untuk Hari Bunga Laut","body":"Contoh berita utama. Ganti teks ini di data/warta.json.","ads":["Dicari: asisten toko buku tahan dingin.","Ditemukan: sapu tangan berinisial R. di peron 2."]},
+"wires":[
+{"id":"WIR-042","region":"Barat","from":"Vesterreich","type":"Kawat Resmi","text":"Otoritas perbatasan kembali meminta formulir rangkap tiga bagi kereta pembawa kayu dari Adlerstein mulai Senin."},
+{"id":"WIR-043","region":"Barat","from":"Great Albion","type":"Koresponden","text":"Mantel kerah tinggi dan pita biru tua sedang digemari. Stok wol diperkirakan masuk Dermaga Perak pekan depan."},
+{"id":"WIR-044","region":"Timur","from":"Lotherna","type":"Transmisi Terpotong","text":"Panen timur lancar. Pembicaraan tarif gandum dijadwalkan ulang di kota… [sinyal terputus]"}]}

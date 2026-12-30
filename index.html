@@ -1,0 +1,106 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arsip Silberhafen</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Serif+4&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EFE6;--card:#FBF8F2;--ink:#24272B;--line:#D2C5AE}
+[data-mode=malam]{--bg:#1C2026;--card:#252A32;--ink:#EAE3D6;--line:#D4B483;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Source Serif 4',serif}
+header,main,footer{max-width:820px;margin:auto;padding:16px}header{text-align:center;border-bottom:3px double var(--line)}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.15;margin:.6em 0 .3em}h1{font-size:clamp(2.2rem,9vw,4rem)}
+nav,.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+a{color:inherit}button,input,nav a{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);padding:5px 12px;text-decoration:none;cursor:pointer}
+[aria-current],.on{border-bottom:3px solid #965A5E}
+article,details{background:var(--card);border:1px solid var(--line);padding:4px 16px;margin:12px 0}summary{cursor:pointer;font-weight:bold;padding:8px 0}
+.stamp{display:inline-block;font-family:'Courier Prime',monospace;border:2px solid #965A5E;padding:0 8px;transform:rotate(-2deg)}
+.bar{height:12px;border:1px solid var(--line);position:relative}.bar i{position:absolute;top:0;bottom:0}.bar:after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}
+.cols{columns:2 280px}.cols article{break-inside:avoid}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.fg .fk{border:2px solid var(--c);padding:12px;transition:transform .2s}.fk span{display:block;font-size:2.2rem}.fk:hover{transform:translateY(-4px)}.fk[aria-pressed=true]{box-shadow:inset 0 -8px var(--c)}
+body{
+  background-image:linear-gradient(rgba(244,239,230,.82),rgba(244,239,230,.82)),url('latar.jpg');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  min-height:100vh;
+}
+[data-mode=malam] body{
+  background-image:linear-gradient(rgba(28,32,38,.82),rgba(28,32,38,.82)),url('latar.jpg');
+}
+</style></head><body>
+<header><h1>Arsip Silberhafen</h1><p>Kronik, birokrasi, dan warta Republik Adlerstein, 1913</p>
+<nav></nav><p class="row"><button id="mode">Ganti siang/malam</button><button id="song">Putar lagu</button></p></header>
+<main></main><footer>Roleplay PG-13. Dunia dan tokoh bersifat fiksi.</footer>
+<script>
+const $=s=>document.querySelector(s),main=$('main');let D={};
+const card=(t,b)=>`<article><h3>${t}</h3>${b}</article>`,fold=(t,b)=>`<details><summary>${t}</summary><p>${b}</p></details>`;
+function honor(){return D.honor.bureaus.map(b=>{const s=b.score,st=s<=-75?'Krisis Berat':s<=-25?'Krisis Kepercayaan':s<25?'Stabil':s<75?'Dipercaya':'Pilar Hari Damai';
+return card(b.name,`<p><span class="stamp">${st} ${s>0?'+':''}${s}</span></p><div class="bar"><i style="background:${b.color};left:${s<0?50+s/2:50}%;width:${Math.abs(s)/2}%"></i></div><p>Honor minggu ini: ${b.week}/10. ${b.log}</p>`)}).join('')}
+const FK=[
+['🦅','Defense Command','#6E859E','"Perang boleh selesai, tetapi langit perbatasan tidak pernah dibiarkan tanpa mata—dan berkas anggaran tidak akan mengaudit dirinya sendiri."<br><br>Ini adalah wajah militer Republik Adlerstein di era damai. Berbeda dari zaman Der Kontinentalkrieg ketika mereka bertempur habis-habisan di garis depan, fungsi utama faksi ini di Silberhafen berubah menjadi penjaga stabilitas, patroli cuaca dan perbatasan barat (Vesterreich), penyelamatan bencana (SAR), pembersihan sisa artileri, serta birokrasi markas yang dingin dan serba efisien.<br><br>Markas militer: staf dan birokrasi, korps udara, SAR dan pasukan darat, serta cabang maritim.','Faksi Major, diaudit Honor'],
+['✉️','Central Postal Bureau','#C4A46B','"Selembar surat bisa menyeberangi perbatasan yang tak berani dilewati tentara—dan menyampaikan kata yang sempat tertahan oleh suara meriam."<br><br>Jantung emosional Silberhafen sekaligus pilar utama di cerita. Faksi ini menyatukan kembali kota-kota yang sempat terputus selama perang, mengelola jaringan telegraf jarak jauh, menulis surat bagi warga atau pejabat, serta menelusuri Lost Mail (surat tak bertuan dari masa konflik).<br><br>Kantor pos: juru tulis, kurir, telegraf, segel, dan pelacakan Lost Mail dari 1904.','Faksi Major, diaudit Honor'],
+['⚙️','Reconstruction Hall','#7A9A84','"Jika perang mengajarkan cara mematahkan besi dan tulang, tugas kamilah mengajari keduanya cara bergerak lagi dengan tenang."<br><br>Faksi teknis sekaligus kemanusiaan, mengubah teknologi perang menjadi fasilitas hidup damai. Di satu sayap gedung terdengar suara palu kuningan dan mesin kalibrasi prostetik; di sayap lain para ilmuwan menguji Computation Orb sipil untuk pemancar sinyal, lampu kanal, dan pembangkit energi, berdampingan dengan bangsal rehabilitasi fisik dan trauma pascaperang.<br><br>Membangun kembali kota: teknik, infrastruktur, riset, medis, dan pemulihan.','Faksi Major, diaudit Honor'],
+['🕊️','Oversight Bureau','#965A5E','"Perdamaian di Silberhafen dimulai dari goresan pena di balai kota. Tugas kami memastikan tidak ada pena lain yang diam-diam menyalakan sumbu baru."<br><br>Penjaga keseimbangan politik dan hukum di balik layar. Karena Silberhafen berdiri persis di tepi Keadipatian Federal Vesterreich serta menjadi Kota Perjanjian Gencatan Senjata, ancaman kecil seperti penyelundupan Orb ilegal, pemalsuan dokumen bea cukai, sabotase rel, atau provokasi kelompok anti-damai harus diredam lewat negosiasi, audit, dan investigasi—bukan tembakan terbuka.<br><br>Diplomasi, bea perbatasan, penyelidikan, sandi, hukum, dan audit.','Faksi Major, diaudit Honor'],
+['🎓','Academy','#8E94B2','"Generasi ini tidak lagi tumbuh di bawah sirene serangan udara—tetapi di antara halaman buku, kompas kayu, dan janji masa depan kota."<br><br>Dipisahkan dari kehidupan sipil agar komunitas pelajar, mahasiswa, taruna, dan tenaga pendidik memiliki identitas serta ruang yang jelas. Di sinilah zona paling aman dan logis bagi karakter usia minor (13–17 tahun) yang ingin merasakan atmosfer semi-militer, akademik klasik Eropa, maupun persahabatan slice-of-life tanpa terjebak dalam konflik berbahaya orang dewasa.<br><br>Kampus: pimpinan, pengajar, pelajar, mahasiswa, dan taruna.','Sektor netral, tanpa audit Honor'],
+['🌸','Citizens','#C9C2B8','"Biro dan perwira menjaga dinding kota ini tetap tegak—tetapi para pedagang, nelayan, penyair, dan pelayan kedai tehlah yang membuatnya layak disebut rumah."<br><br>Denyut hidup sehari-hari Silberhafen di luar lingkungan biro pemerintah dan kampus. Sektor ini mencakup pedagang pasar, pemilik kedai tepi kanal, buruh dermaga gandum, petani lembah utara, nelayan, seniman gedung opera, jurnalis Silberhafen Gazette, hingga kaum bangsawan bukit atas.<br><br>Warga kota: kedai, perajin, pelabuhan, desa, media, dan seni.','Sektor netral, tanpa audit Honor'],
+['🏛️','Municipal Service','#8F99A8','Balai kota, pelabuhan, perkeretaapian, perpustakaan, dan polisi sipil.','Sektor pendukung, bukan faksi ketujuh']];
+function faksi(i){const f=FK[i],L=D.jobs.filter(j=>j[1]==f[1]);document.querySelectorAll('.fk').forEach(x=>x.setAttribute('aria-pressed',x.dataset.i==i));
+$('#info').innerHTML=`<article style="border-top:6px solid ${f[2]}"><h3>${f[0]} ${f[1]}</h3><p class="stamp">${f[4]}</p><p>${f[3]}</p>${fold(L.length+' pekerjaan',L.map(j=>j[0]).join(', '))}</article>`}
+const pages={
+beranda:['Beranda',()=>{const g=D.warta.gazette;return `<h2>Silberhafen Gazette</h2>${card(g.lead,`<p>${g.body}</p>`)}<p>Arc aktif: ${D.warta.arc.title}</p><h2>Honor empat biro</h2>${honor()}`}],
+arsip:['Sejarah',()=>'<h2>Sejarah dan lore</h2>'+fold('Benua Leisia','Terbagi atas Utara, Barat, Selatan, dan Timur, dengan Democratic Coalition, Crown Alliance, Eastern Leisia Alliance, serta negara netral.')+fold('Der Kontinentalkrieg','1780–1870 era industri. 1871–1903 perdamaian bersenjata. 1904 tembakan Austervald, kebuntuan parit, lalu Fragile Armistice 1908.')+fold('Delapan provinsi Adlerstein','Leidenmark, Valdrossa, Greifenstein, Marienland, Silberküste, Dornenfjord, Aschenwald, Ostwacht.')+fold('Relik','Runensteine, Das Herz von Valdrossa, Prisma Suar Nordkap, Piala Perak St. Vesper, Kitab Sumpah Garam, Lonceng Dermaga 1904.')+fold('Kota Silberhafen','Stasiun Utara, Pasar dan Kanal, Kompleks Biro, Bukit Atas dan Akademi, Dermaga Perak dan Nordkap, Bukit Cemara dan Lembah Ladang. Di sini Hari Bunga Laut diperingati.')],
+faksi:['Faksi',()=>`<h2>Faksi dan jabatan</h2><p>Ketuk lambang untuk melihat penjelasannya.</p><div class="fg">${FK.map((f,i)=>`<button class="fk" data-i="${i}" aria-pressed="false" style="--c:${f[2]}"><span>${f[0]}</span>${f[1]}</button>`).join('')}</div><div id="info" aria-live="polite"></div>${fold('Leadership Tier','Slot terbatas, persetujuan Admin, reputasi minimal +25 atau di tambahkan sesuai persetujuan Admin.')}${fold('Staff Tier','Khusus OC 18+.')}${fold('Trainee Tier','Untuk OC 13–17 dan pemula.')}<h3>Cari pekerjaan</h3><input id="q" placeholder="Nama, sektor, atau usia" aria-label="Cari pekerjaan"><p class="row">${['Semua',...new Set(D.jobs.map(j=>j[1]))].map(f=>`<button data-f="${f}">${f}</button>`).join('')}</p><p id="n"></p><div id="jobs"></div><p>Tag opsional (khusus 18+): War Veteran, Retired Officer, Honorably Discharged.</p>`],
+warta:['Warta',()=>{const g=D.warta.gazette;return `<h2>${g.edition}</h2><div class="cols">${card(g.lead,`<p>${g.body}</p>`)}${card('Iklan baris',g.ads.map(a=>`<p>${a}</p>`).join(''))}</div><h2>Kawat telegram</h2><p class="row">${['Semua','Barat','Timur'].map(r=>`<button data-r="${r}">${r}</button>`).join('')}</p><div id="wires"></div>`}],
+kronik:['Kronik',()=>{const a=D.warta.arc;return `<h2>${a.title}</h2><p>Tahap ${a.step} dari ${a.total}</p><progress value="${a.step}" max="${a.total}"></progress><h2>Honor biro</h2>${honor()}<p>Academy dan Citizens tidak diaudit Honor.</p>`}],
+panduan:['Panduan',()=>'<h2>Panduan roleplay</h2>'+card('Typewriter No. 04','<p>Buat profil (bisa multi-OC), jalankan misi 1d20, lalu tunggu audit Admin. Tidak ada mata uang untuk sementara.</p>')+card('Keamanan','<p>Server ini PG-13. Karakter minor hanya mengisi peran yang ramah usia, tanpa konten romantis atau seksual.</p>')]};
+let F='Semua';const jobs=q=>{const L=D.jobs.filter(j=>(F=='Semua'||j[1]==F)&&j.join(' ').toLowerCase().includes(q.toLowerCase()));$('#n').textContent=L.length+' pekerjaan';$('#jobs').innerHTML=L.map(j=>card(j[0],`<p>${j[4]}.<br><small>${j[1]} | Usia ${j[2]} | ${j[3]}</small></p>`)).join('')||'<p>Tidak ada yang cocok. Coba kata lain.</p>'};
+const wires=r=>$('#wires').innerHTML=D.warta.wires.filter(w=>r=='Semua'||w.region==r).map(w=>card(`${w.id}, ${w.from}`,`<p>${w.text}</p><p class="stamp">${w.type}</p>`)).join('');
+const tabs=(t,o)=>`<h3>${t}</h3>`+Object.entries(o).map(([k,v])=>fold(k,v)).join('');
+const extra={
+arsip:()=>tabs('Peta kawasan Leisia',{'Utara':'Kawasan utara. Republik Dänholm mengirim kabar jadwal kapal dari arah ini.','Barat':'Medan Barat Der Kontinentalkrieg. Vesterreich berbatasan dengan Adlerstein.','Selatan':'Jalur dagang selatan dan pameran seni.','Timur':'Lotherna dan Ruthenia Empire: panen gandum dan kereta lintas benua.'})
++tabs('Relik menurut kategori',{'Sihir':'Runensteine, Das Herz von Valdrossa, Prisma Suar Nordkap.','Kuno':'Lingkar Batu Pasang Mewenburg, Altenhof, Menara Karang Dornburg.','Religius':'Piala Perak St. Vesper, Kitab Sumpah Garam, Altar Kayu Apung.','Budaya':'Mahkota Perak Tanpa Permata, Meja Ek dan Noda Tinta Aula Perjanjian, Peta Kulit Lima Lautan, Lonceng Dermaga 1904.'}),
+kronik:()=>`<h2>Komisi lintas sektor</h2>${card('Rel Lembah','<p>Contoh komisi. Ganti dengan komisi pekan ini.</p>')}<h2>Lost Mail 1904</h2>${card('Surat tanpa penerima','<p><em>“Kalau surat ini sampai, lampu di dermaga masih kunyalakan.”</em> (contoh)</p><p class="stamp">CONFIDENTIAL</p>')}<h2>Civic Exemplar</h2>${card('Belum ada yang ditampilkan','<p>Untuk karakter dengan reputasi +75 ke atas yang disetujui untuk dipublikasikan.</p>')}`,
+warta:()=>`<h2>Dari kota</h2>${card('Pojok gosip kedai teh','<p>Contoh: konon ada peti surat yang belum dibuka di Dermaga Timur.</p>')}${card('Cuaca dan transit','<p>Contoh: kabut laut utara; kereta perbatasan Vesterreich terlambat.</p>')}`};
+function render(){const k=pages[location.hash.slice(1)]?location.hash.slice(1):'beranda';$('nav').innerHTML=Object.entries(pages).map(([i,p])=>`<a href="#${i}" ${i==k?'aria-current="page"':''}>${p[0]}</a>`).join('');main.innerHTML=pages[k][1]()+(extra[k]?extra[k]():'');
+if(k=='faksi'){document.querySelectorAll('.fk').forEach(b=>b.onclick=()=>faksi(b.dataset.i));F='Semua';jobs('');document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x==b));jobs($('#q').value)});$('#q').oninput=e=>jobs(e.target.value)}
+if(k=='warta'){wires('Semua');document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>wires(b.dataset.r))}}
+$('#mode').onclick=()=>{const r=document.documentElement;r.dataset.mode=r.dataset.mode=='malam'?'':'malam'};
+const lagu=new Audio('lagu.mp3');lagu.loop=true;
+const label=()=>$('#song').textContent=lagu.paused?'Putar lagu':'Jeda lagu';lagu.onplay=lagu.onpause=label;
+$('#song').onclick=()=>lagu.paused?lagu.play().catch(()=>alert('lagu.mp3 belum ada di folder situs.')):lagu.pause();
+addEventListener('click',e=>{if(!e.target.closest('#song'))lagu.play().catch(()=>{})},{once:true});
+Promise.all(['honor','warta','jobs'].map(n=>fetch(`data/${n}.json`,{cache:'no-store'}).then(r=>r.json()).then(j=>D[n]=j))).then(()=>{addEventListener('hashchange',render);render()}).catch(()=>main.innerHTML='<p>Data gagal dimuat. Unggah ke Netlify, atau jalankan lewat server lokal, dan periksa format JSON.</p>');
+</script><script src="sejarah.js"></script>
+
+<style>
+#mode,#song{position:fixed;right:16px;width:52px;height:52px;padding:0;border-radius:50%;font-size:0;z-index:20;box-shadow:0 3px 10px #0005}
+#mode{bottom:78px}
+#song{bottom:16px}
+#mode::before{content:"🌙";font-size:22px}
+[data-mode=malam] #mode::before{content:"☀️"}
+#song::before{content:"🎵";font-size:22px}
+#song.main::before{content:"⏸️"}
+footer{padding-bottom:140px}
+</style>
+<script>
+{const s=document.querySelector('#song');
+document.querySelector('#mode').title='Ganti siang/malam';
+s.title='Putar atau jeda lagu';
+new MutationObserver(()=>s.classList.toggle('main',s.textContent.startsWith('Jeda'))).observe(s,{childList:true});}
+</script>
+
+<style>
+#mode,#song{position:fixed;right:16px;width:52px;height:52px;padding:0;border-radius:50%;font-size:0;z-index:20;box-shadow:0 3px 10px #0005}
+#mode{bottom:78px}
+#song{bottom:16px}
+#mode::before{content:"🌙";font-size:22px}
+[data-mode=malam] #mode::before{content:"☀️"}
+#song::before{content:"🎵";font-size:22px}
+#song.main::before{content:"⏸️"}
+footer{padding-bottom:140px}
+</style>
+<script>
+{const s=document.querySelector('#song');
+document.querySelector('#mode').title='Ganti siang/malam';
+s.title='Putar atau jeda lagu';
+new MutationObserver(()=>s.classList.toggle('main',s.textContent.startsWith('Jeda'))).observe(s,{childList:true});}
+</script>
+
+</body></html>
